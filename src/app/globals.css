@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #3a5a40;
+  --color-brand-light: #e8f5e9;
+  --color-brand-dark: #2e4a33;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .glass-panel {
+    @apply bg-white/70 backdrop-blur-xl border border-white/40 shadow-[0_8px_32px_rgba(0,0,0,0.05)];
+  }
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-lg border border-white/50 shadow-xl hover:shadow-2xl transition-all duration-300;
+  }
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-dark via-brand to-[#5a8c63];
+  }
+}
+
+/* Advanced Professional Animations & Patterns */
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatSoft {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes shine {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 20px rgba(58, 90, 64, 0.15), inset 0 0 0 1px rgba(255, 255, 255, 0.2); }
+  50% { box-shadow: 0 0 35px rgba(58, 90, 64, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.5); }
+}
+
+@keyframes slideInRight {
+  0% { opacity: 0; transform: translateX(20px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-float-soft {
+  animation: floatSoft 6s ease-in-out infinite;
+}
+
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+
+/* Grid Pattern Background */
+.bg-grid-pattern {
+  background-image: linear-gradient(to right, rgba(58, 90, 64, 0.05) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(58, 90, 64, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(58, 90, 64, 0.2);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(58, 90, 64, 0.6);
+}
+
+/* Global Form Input Focus Ring */
+input:focus, select:focus, textarea:focus {
+  @apply outline-none ring-2 ring-brand/50 border-brand bg-white shadow-[0_4px_20px_rgba(58,90,64,0.1)] transition-all duration-300;
+}
+
+/* Custom Modern Inputs */
+.modern-input {
+  @apply w-full px-5 py-3.5 bg-gray-50/50 border border-gray-200 rounded-xl text-gray-900 focus:bg-white focus:ring-2 focus:ring-brand/30 transition-all duration-300 shadow-inner font-medium placeholder:text-gray-400;
+}
+
+/* Ultra Premium Button */
+.btn-primary {
+  @apply relative overflow-hidden bg-gradient-to-r from-brand to-brand-dark text-white font-extrabold py-3.5 px-8 rounded-full shadow-[0_8px_20px_rgba(58,90,64,0.25)] hover:shadow-[0_12px_28px_rgba(58,90,64,0.4)] transition-all duration-300 transform hover:-translate-y-1;
+}
+
+.btn-primary::after {
+  content: '';
+  @apply absolute top-0 left-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full;
+  animation: shine 3s infinite;
+}
+
+.glass-card-premium {
+  @apply bg-white/70 backdrop-blur-2xl border border-white/60 shadow-[0_8px_32px_rgba(0,0,0,0.04)] hover:shadow-[0_16px_48px_rgba(58,90,64,0.12)] transition-all duration-500 rounded-[2rem];
+}
